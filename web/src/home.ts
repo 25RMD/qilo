@@ -21,8 +21,9 @@ $('picker').innerHTML = WORLDS.map((w, i) => `<button type="button" data-i="${i}
 const reading = createReading(cv);
 cv.style.visibility = 'hidden'; // the warm-up frame stays private; enter() shows the set
 
-let ratio = 2, slow = 0, cur = -1, stage: Stage | null = null, spin = 0.5, visible = true;
-const st: StageState = { ...DEFAULT, cam: { ...DEFAULT.cam }, build: 0, reading: 0, drop: 1, press: 0 };
+let ratio = 2, slow = 0, pace = 16, ready = false, cur = -1, stage: Stage | null = null, spin = 0.5, visible = true;
+let swing = 0;
+const st: StageState = { ...DEFAULT, time: 0, twist: 0, lean: { x: 0, z: 0 }, cam: { ...DEFAULT.cam }, build: 0, reading: 0, drop: 1, press: 0 };
 const play = createPlay(cv, stageEl, reduced);
 play.onBurst = () => cue('burst');
 let act: gsap.core.Timeline | null = null; // whichever move the scale is playing
@@ -93,14 +94,29 @@ function size() {
   st.cam = { x: 0, y: 1.9, z, tx: 0, ty: -0.62 + vh * (0.5 - seat), fov: 30 };
   reading.place(stage, st.cam, W, H);
 }
+/** Sharp by default. While this machine misses 60 frames a second the 3D gets a little less dense, one small step at a time. */
+const DENSITY = [2, 1.7, 1.45, 1.2, 1];
+function tune(delta: number) {
+  if (delta > 200 || play.energy > 0.02) return; // the tab was away, or parts are flying: that passes
+  const now = Math.min(devicePixelRatio, ratio), next = DENSITY.find((d) => d < now - 0.01);
+  pace += (Math.min(delta, 50) - pace) * 0.06;
+  slow = pace > (next && next < 1.2 ? 29 : 20.5) ? slow + 1 : 0; // the softest step is for real trouble only
+  if (slow < 45 || !next || (!ready && next < 1.7)) return; // other sculptures loading in the background slow things for a moment
+  slow = 0; pace = 16; ratio = next; size();
+}
 function frame(_time: number, delta: number) {
   if (!stage || !visible) return;
-  // sharp by default; step the 3D density down only if this machine stays under about 38 fps
-  slow = delta > 26 ? slow + 1 : Math.max(0, slow - 1);
-  if (slow > 40 && ratio > 1) { ratio = ratio > 1.5 ? 1.5 : 1; slow = 0; size(); }
-  const sec = Math.min(0.1, delta / 1000);
-  spin += play.tick(stage, sec) + (reduced || play.held ? 0 : 0.25 * sec);
+  tune(delta);
+  const sec = Math.min(0.1, delta / 1000), turned = play.tick(stage, sec) + (reduced || play.held ? 0 : 0.25 * sec);
+  spin += turned;
   st.spin = spin + (1 - st.drop) * 1.4;
+  if (!reduced) {
+    st.time = (st.time ?? 0) + sec;
+    // the top trails behind a turn and swings past when it stops; the whole thing leans a little toward the pointer
+    const n = Math.ceil(sec / 0.017), h = sec / n, pull = clamp((turned / sec - 0.25) * 0.09, -0.55, 0.55), ease = 1 - Math.exp(-sec * 3.5);
+    for (let k = 0; k < n; k++) { swing += ((pull - st.twist!) * 95 - swing * 5.5) * h; st.twist! += swing * h; }
+    st.lean!.x += ((play.over ? -play.y * 0.03 : 0) - st.lean!.x) * ease; st.lean!.z += ((play.over ? -play.x * 0.04 : 0) - st.lean!.z) * ease;
+  }
   // parts in the air weigh nothing: a real scatter lightens the reading until they land
   stirred(play.energy);
   const air = Math.min(0.9, Math.max(0, play.energy - 0.22) * 1.8);
@@ -148,6 +164,7 @@ const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()
     await new Promise((r) => setTimeout(r, 2600));
     // The rest get ready while the page is at rest: compiled, then drawn once out of sight (the frame that follows in the same task is the one shown).
     for (let k = 0; k < 5; k++) if (k !== st.i) { await stage.warm(k); await quiet(); const now = { ...st }; stage.render({ ...now, i: k, build: 1, drop: 1 }); stage.render(now); await stage.settled(); }
+    ready = true;
   } catch { // the still stands in where WebGL is unavailable
     cv.hidden = true;
     const im = new Image(); im.alt = '';

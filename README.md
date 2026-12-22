@@ -103,6 +103,10 @@ Vite 8, TypeScript, three.js (3D), GSAP (hero motion) and Lenis (wheel scrolling
 
 Every feather, bead, link and leaf hangs on its own spring (`web/src/stage/chaos.ts`). Moving the mouse stirs them, a click or tap bursts them, and a hard drag flings them outward (`web/src/stage/play.ts`). The scale reads lighter while parts are in the air and always settles on the measured figure. Reduced motion keeps the drag and leaves the parts still.
 
+## Living sculptures
+
+`web/src/stage/alive.ts` gives each sculpture its own surface and its own idle motion: feathers with barbs that breathe and shiver, glass atoms crossed by a slow wave, metal links that sway while a light climbs each chain to the link the signature stops at, beads that run along their strands, and a tree in the wind with light running down the signed path. It all happens on the graphics chip, and the shadow follows. Beads and fruit are drawn as small domes facing the viewer and shaded as perfect spheres, which takes a fraction of the triangles. The page steps the 3D density down in small stages if a machine misses 60 frames a second, and reduced motion holds everything still. After changing the look, run `node speed.mjs` in `studio/` (with the dev server on) for frame times and a contact sheet, then `node stills.mjs`.
+
 ## Sound
 
 On by default, starting at the first click, tap or key press on each page (browsers allow no sound before that; scrolling does not count). The speaker in the top bar turns it off, and the choice is remembered between pages. Everything is synthesised in the browser, so there are no audio files: `web/src/sound.ts` is the switch and the hooks, and `web/src/audio.ts`, the engine, downloads once the page has loaded, unless sound is turned off. A soft chord follows the sculpture on the scale, each sculpture's parts rustle in their own material when stirred, the scale lifts, lands and rings, the reading settles with a bell, and a woven name plays a short tune from its letters. A hidden tab is silent and uses no processor.

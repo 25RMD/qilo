@@ -10,6 +10,9 @@ export interface StageState {
   cam: { x: number; y: number; z: number; tx: number; ty: number; fov: number };
   scale: number;    // sculpture scale
   base: number;     // 0 hides the weighing scale
+  time?: number;    // seconds; drives the sculpture's own life
+  twist?: number;   // how far the top lags behind a turn, in radians
+  lean?: { x: number; z: number }; // the whole sculpture tipping, in radians
   coin?: number;    // >0 shows the coin at this scale instead of a sculpture
 }
 export const DEFAULT: StageState = {

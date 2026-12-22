@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { enliven, lifeOf } from './alive.ts';
 
 /**
  * What makes the set sit in a real room, worked out once when a sculpture is built, so a frame costs almost nothing extra:
@@ -110,6 +111,8 @@ export function* bake(group: THREE.Group, shade: Shade): Generator<void, Ghost> 
         if (stretched) { v.copy(mid); v.setComponent(long, mid.getComponent(long) + len * reach); v.applyMatrix4(m); probe(v.x, v.y, v.z, off, B, i * 4); } else B.set(A.subarray(i * 4, i * 4 + 4), i * 4);
       }
       geo.setAttribute('aoA', new THREE.InstancedBufferAttribute(A, 4)); geo.setAttribute('aoB', new THREE.InstancedBufferAttribute(B, 4));
+      const drawn = mesh.userData.drawn as THREE.BufferGeometry | undefined; // measured as a solid, drawn as something lighter
+      if (drawn) { for (const a of ['aoA', 'aoB', 'aLive']) if (geo.attributes[a]) drawn.setAttribute(a, geo.attributes[a]!); mesh.geometry = drawn; geo.dispose(); }
     } else {
       for (let i = 0; i < n; i++) {
         if (i % 48 === 47) yield;
@@ -174,7 +177,7 @@ function patch(mat: THREE.Material, key: string, uniforms: Record<string, { valu
 /** A part of a sculpture. Materials marked `userData.sheer` also let the key light glow through them. */
 function part(mat: THREE.MeshStandardMaterial, shade: Shade, axis: THREE.Vector3, mid: THREE.Vector3) {
   const sheer = mat.userData.sheer as number | undefined;
-  patch(mat, `part${sheer ? '-sheer' : ''}`, { uWhole: shade.whole, uAxis: { value: axis }, uMid: { value: mid }, uSheer: { value: sheer ?? 0 } }, (v, f) => [
+  patch(mat, `part${sheer ? '-sheer' : ''}-${mat.userData.kind ?? 'still'}`, { ...lifeOf(mat), uWhole: shade.whole, uAxis: { value: axis }, uMid: { value: mid }, uSheer: { value: sheer ?? 0 } }, (v, f) => enliven(mat,
     v.replace('#include <common>', '#include <common>\nattribute vec4 aoA; attribute vec4 aoB; uniform vec3 uAxis; uniform vec3 uMid; varying vec4 vOpen;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vec4 ao = mix( aoA, aoB, clamp( dot( position - uMid, uAxis ) * 1.3 + 0.5, 0.0, 1.0 ) );
@@ -187,7 +190,7 @@ function part(mat: THREE.MeshStandardMaterial, shade: Shade, axis: THREE.Vector3
         ${occlude}`)
       .replace('#include <opaque_fragment>', `${sheer ? 'outgoingLight += diffuseColor.rgb * diffuseColor.rgb * directionalLights[ 0 ].color * uSheer * saturate( 0.15 - dot( geometryNormal, directionalLights[ 0 ].direction ) ) * mix( 1.0, vOpen.x * vOpen.x * 2.2, uWhole );' : ''}
         #include <opaque_fragment>`),
-  ]);
+  ));
 }
 
 const WORLD_POS = (v: string) => v.replace('#include <common>', '#include <common>\nvarying vec3 vAt;').replace('#include <project_vertex>', '#include <project_vertex>\nvAt = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;');
@@ -207,11 +210,12 @@ export function pan(mat: THREE.MeshStandardMaterial, shade: Shade) {
         vec3 ghost = vec3( 0.0 ); float clear = 1.0;
         if ( uWhole > 0.01 && go.y > 0.02 ) {
           float len = 0.09, t = len * ( 0.3 + 0.7 * fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) );
-          for ( int i = 0; i < 20; i ++ ) {
+          for ( int i = 0; i < 18; i ++ ) {
             vec3 q = vAt + go * t; q.y -= uLift;
             vec4 g = texture2D( uGhost, vec2( length( q.xz ) / ${REACH.toFixed(2)}, q.y / ${TALL.toFixed(2)} ) );
             float hit = step( 0.0, q.y ) * step( q.y, ${TALL.toFixed(2)} ) * ( 1.0 - pow( 1.0 - min( g.a, 0.98 ), len / 0.07 ) );
-            ghost += clear * hit * g.rgb * g.rgb * ( 0.55 + 0.45 * smoothstep( 0.0, 1.2, q.y ) ); clear *= 1.0 - hit; t += len; len *= 1.07;
+            ghost += clear * hit * g.rgb * g.rgb * ( 0.55 + 0.45 * smoothstep( 0.0, 1.2, q.y ) ); clear *= 1.0 - hit; t += len; len *= 1.09;
+            if ( clear < 0.03 || q.y > ${TALL.toFixed(2)} ) break;
           }
         }
         ${occlude}
@@ -241,7 +245,9 @@ export function ground(mat: THREE.ShadowMaterial) {
         if ( c.x > 0.0 && c.x < 1.0 && c.y > 0.0 && c.y < 1.0 && c.z < 1.0 ) {
           vec2 wide = ( 2.0 + 11.0 * smoothstep( 0.0, 2.6, d ) ) * ( directionalLightShadows[ 0 ].shadowMapSize / 1024.0 ) / directionalLightShadows[ 0 ].shadowMapSize;
           float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;
-          for ( int i = 0; i < 12; i ++ ) shady += 1.0 - texture( directionalShadowMap[ 0 ], vec3( c.xy + vogelDiskSample( i, 12, phi ) * wide, c.z ) );
+          for ( int i = 8; i < 12; i ++ ) shady += 1.0 - texture( directionalShadowMap[ 0 ], vec3( c.xy + vogelDiskSample( i, 12, phi ) * wide, c.z ) );
+          // the four outermost looks settle it wherever they agree; only the edge of a shadow needs the rest
+          if ( shady > 0.01 && shady < 3.99 ) { for ( int i = 0; i < 8; i ++ ) shady += 1.0 - texture( directionalShadowMap[ 0 ], vec3( c.xy + vogelDiskSample( i, 12, phi ) * wide, c.z ) ); } else shady *= 3.0;
           vec2 edge = smoothstep( vec2( 0.0 ), vec2( 0.1 ), c.xy ) * smoothstep( vec2( 0.0 ), vec2( 0.1 ), 1.0 - c.xy );
           shady *= edge.x * edge.y / 12.0;
         }

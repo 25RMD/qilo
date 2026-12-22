@@ -3,7 +3,7 @@ import type { Stage } from './stage.ts';
 /** Lets people play with the set: move to stir the parts, click or tap to burst them, drag to spin. */
 export function createPlay(canvas: HTMLElement, area: HTMLElement, still: boolean) {
   let x = 0, y = 0, lastX = 0, lastY = 0, over = false, held = false, burst = false, fresh = true, downX = 0, downY = 0, downAt = 0;
-  const play = { turn: 0, energy: 0, get held() { return held; }, tick, onBurst: () => {} };
+  const play = { turn: 0, energy: 0, get held() { return held; }, get over() { return over; }, get x() { return x; }, get y() { return y; }, tick, onBurst: () => {} };
   const at = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); x = ((e.clientX - r.left) / r.width) * 2 - 1; y = 1 - ((e.clientY - r.top) / r.height) * 2; };
   let dragX = 0;
   canvas.addEventListener('pointerdown', (e) => { held = true; at(e); fresh = true; dragX = downX = e.clientX; downY = e.clientY; downAt = e.timeStamp; canvas.setPointerCapture(e.pointerId); });

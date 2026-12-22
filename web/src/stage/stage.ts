@@ -10,6 +10,7 @@ import { DEFAULT, type StageState } from './state.ts';
 export { DEFAULT, type StageState };
 import { Chaos, type Stir } from './chaos.ts';
 import { bake, base, createShade, ground, pan as steelPan, type Ghost } from './realism.ts';
+import { dome, follow, isRound, pulse, seed, type Kind } from './alive.ts';
 import { Job } from './job.ts';
 import type { Lights } from './light.ts';
 
@@ -24,11 +25,16 @@ const hash = (n: number) => { const s = Math.sin(n * 127.1) * 43758.5453; return
 interface Part { p: THREE.Vector3; q: THREE.Quaternion; s: THREE.Vector3; order: number }
 interface Sculpture { group: THREE.Group; assemble: (t: number) => void; loose: Chaos[] }
 
+/** What a part is made of: its kind decides how it moves and what its surface does. */
+interface Life { kind: Kind; of?: (i: number) => [number, number, number, number]; glow?: string; drawn?: THREE.BufferGeometry }
 /** Instances that fly in from a scattered cloud as t goes 0..1. */
-function swarm(geo: THREE.BufferGeometry, mat: THREE.Material, parts: Part[], color: (i: number) => THREE.Color, spread = 2.4, floor = true) {
+function swarm(geo: THREE.BufferGeometry, mat: THREE.Material, parts: Part[], color: (i: number) => THREE.Color, life: Life, spread = 2.4, floor = true) {
+  mat.userData.kind = life.kind; if (life.glow) mat.userData.glow = new THREE.Color(life.glow);
   const mesh = new THREE.InstancedMesh(geo, mat, parts.length);
   parts.forEach((_, i) => mesh.setColorAt(i, color(i)));
   mesh.frustumCulled = false;
+  geo.setAttribute('aLive', seed(mesh, life.of)); if (isRound(life.kind)) mesh.userData.drawn = life.drawn ?? dome(lite ? 9 : 24, !lite);
+  mesh.customDepthMaterial = follow(new THREE.MeshDepthMaterial({ depthPacking: THREE.BasicDepthPacking }), life.kind);
   const chaos = new Chaos(mesh, floor);
   let last = -1;
   const assemble = (t: number) => {
@@ -57,11 +63,13 @@ const gloss = (o: THREE.MeshPhysicalMaterialParameters = {}) =>
 /* ---------- Falcon: 512 feathers in a phyllotaxis plume ---------- */
 function falcon(w: World): Sculpture {
   const L = 0.6, W = 0.15;
-  const g = new THREE.PlaneGeometry(1, 1, 6, 12);
+  const g = new THREE.PlaneGeometry(1, 1, 6, 14);
   const pos = g.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
     const u = pos.getX(i) * 2, v = pos.getY(i) + 0.5;
-    const width = W * Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, 0.1 + v * 0.9))), 0.55) * (1 - 0.25 * v);
+    // barbs part here and there along the edge, differently on each side
+    const split = Math.abs(u) > 0.9 && v > 0.3 && v < 0.95 ? [0, 0.26, 0, 0.1][(Math.round(v * 14) + (u > 0 ? 1 : 0)) % 4]! : 0;
+    const width = W * Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, 0.1 + v * 0.9))), 0.55) * (1 - 0.25 * v) * (1 - split);
     // a shallow keel along the quill and an outward curl at the tip
     pos.setXYZ(i, u * width, v * L, 0.16 * v * v * v * L - Math.abs(u) * width * 0.4);
   }
@@ -80,10 +88,10 @@ function falcon(w: World): Sculpture {
     const s = 0.72 + 0.42 * Math.sin(Math.PI * Math.min(1, f * 1.05)) + 0.5 * Math.pow(f, 5);
     parts.push({ p: out.multiplyScalar(prof * 0.72).setY(y), q, s: new THREE.Vector3(s, s, s), order: f });
   }
-  const sw = swarm(g, gloss({ side: THREE.DoubleSide, roughness: 0.42, clearcoat: 0.3, envMapIntensity: 1.1 }), parts, (i) => {
+  const sw = swarm(g, gloss({ side: THREE.DoubleSide, roughness: 0.5, clearcoat: 0, envMapIntensity: 1.1 }), parts, (i) => {
     const f = i / N;
     return f < 0.4 ? C.copy(cols[3]!).lerp(cols[2]!, f / 0.4) : f < 0.72 ? C.copy(cols[2]!).lerp(cols[1]!, Math.pow((f - 0.4) / 0.32, 1.6)) : C.copy(cols[1]!).lerp(cols[0]!, (f - 0.72) / 0.28);
-  });
+  }, { kind: 'feather' });
   (sw.mesh.material as THREE.Material).userData.sheer = 0.55; // thin enough for the key light to glow through
   const group = new THREE.Group(); group.add(sw.mesh);
   return { group, assemble: sw.assemble, loose: [sw.chaos] };
@@ -104,11 +112,11 @@ function lattice(w: World): Sculpture {
     }
   }
   const cols = w.obj.map((c) => new THREE.Color(c));
-  const a = swarm(new THREE.SphereGeometry(1, 32, 24), gloss({ roughness: 0.08, iridescence: 0.7, iridescenceIOR: 1.35, envMapIntensity: 1.25 }), parts, (i) => {
+  const a = swarm(new THREE.SphereGeometry(1, 32, 24), gloss({ roughness: 0.07, clearcoat: 0, ior: 1.52, envMapIntensity: 1.25 }), parts, (i) => {
     const x = Math.floor(i / 16), y = Math.floor(i / 4) % 4, z = i % 4;
     return C.copy((x + y + z) % 3 === 0 ? cols[0]! : (x + y + z) % 3 === 1 ? cols[1]! : cols[2]!);
-  }, 2.4, false);
-  const b = swarm(new THREE.CylinderGeometry(0.026, 0.026, 1, 12), gloss({ metalness: 0.9, roughness: 0.16 }), rods, () => C.copy(cols[3]!), 2.4, false);
+  }, { kind: 'atom' }, 2.4, false);
+  const b = swarm(new THREE.CylinderGeometry(0.026, 0.026, 1, 12), gloss({ metalness: 1, roughness: 0.2, clearcoat: 0 }), rods, () => C.copy(cols[3]!), { kind: 'rod' }, 2.4, false);
   inner.add(a.mesh, b.mesh);
   inner.quaternion.setFromUnitVectors(new THREE.Vector3(1, 1, 1).normalize(), UP);
   inner.position.y = 1.43;
@@ -127,13 +135,13 @@ function chain(w: World, digits: number[]): Sculpture {
     lit.push(k === digits[c]! % K);
   }
   const cols = w.obj.map((c) => new THREE.Color(c));
-  const a = swarm(new THREE.TorusGeometry(0.04, 0.0145, lite ? 5 : 8, lite ? 10 : 16), gloss({ metalness: 0.72, roughness: 0.2, envMapIntensity: 1.35 }), parts, (i) => {
+  const a = swarm(new THREE.TorusGeometry(0.04, 0.0145, lite ? 5 : 8, lite ? 12 : 20), gloss({ metalness: 0.92, roughness: 0.22, clearcoat: 0, envMapIntensity: 1.45 }), parts, (i) => {
     const k = i % K, c = Math.floor(i / K);
     if (lit[i]) return C.copy(cols[2]!);
     return k < digits[c]! % K ? C.copy(cols[1]!) : C.copy(cols[0]!);
-  });
+  }, { kind: 'link', glow: w.obj[2], of: (i) => { const c = Math.floor(i / K); return [hash(c + 11), (i % K) / K, (digits[c]! % K) / K, hash(i + 401)]; } });
   // a bright bead threaded on the link where each chain of the real signature stops
-  const beads = swarm(new THREE.SphereGeometry(0.047, 14, 10), gloss({ roughness: 0.15, emissive: new THREE.Color(w.obj[2]!), emissiveIntensity: 0.25 }), parts.filter((_, i) => lit[i]).map((p) => ({ ...p, s: new THREE.Vector3(1, 1, 1) })), () => C.copy(cols[2]!));
+  const beads = swarm(new THREE.SphereGeometry(0.047, 14, 10), gloss({ roughness: 0.15, emissive: new THREE.Color(w.obj[2]!), emissiveIntensity: 0.25 }), parts.filter((_, i) => lit[i]).map((p) => ({ ...p, s: new THREE.Vector3(1, 1, 1) })), () => C.copy(cols[2]!), { kind: 'link', glow: w.obj[2], of: (c) => { const d = (digits[c]! % K) / K; return [hash(c + 11), d, d, 0.5]; } });
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.975, 0.036, 16, 96), gloss({ color: w.obj[3], roughness: 0.2 }));
   rim.rotation.x = Math.PI / 2; rim.position.y = 2.2;
   const foot = rim.clone(); foot.position.y = 0.06; foot.scale.setScalar(0.94);
@@ -151,10 +159,10 @@ function strand(w: World): Sculpture {
     parts.push({ p: new THREE.Vector3(Math.cos(u) * (R + r * Math.cos(v)), 1.14 + Math.sin(u) * (R + r * Math.cos(v)), r * Math.sin(v)), q: idq, s: new THREE.Vector3(b, b, b), order: k / K });
   }
   const cols = w.obj.map((c) => new THREE.Color(c));
-  const a = swarm(lite ? new THREE.SphereGeometry(1, 7, 5) : new THREE.IcosahedronGeometry(1, 2), gloss({ roughness: 0.2 }), parts, (i) => {
+  const a = swarm(lite ? new THREE.SphereGeometry(1, 7, 5) : new THREE.IcosahedronGeometry(1, 2), gloss({ roughness: 0.16, clearcoat: 0, ior: 1.55 }), parts, (i) => {
     const s = Math.floor(i / K), g = s % 6;
     return C.copy(g < 2 ? cols[1]! : g === 2 ? cols[0]! : g < 5 ? cols[2]! : cols[3]!);
-  }, 1.8);
+  }, { kind: 'bead', of: (i) => { const s = Math.floor(i / K); return [hash(s + 5), (i % K) / K, s % 6 === 2 || s % 6 === 5 ? 1 : 0, 0]; } }, 1.8);
   a.mesh.userData.noCast = lite; // live: the core casts the shadow for all 8,704 beads
   const core = new THREE.Mesh(new THREE.TorusGeometry(R, 0.315, 24, 96), new THREE.MeshStandardMaterial({ color: '#7a0030', roughness: 0.9 }));
   core.position.y = 1.14;
@@ -201,8 +209,8 @@ function tree(w: World): Sculpture {
     leaves.push({ p: node(H, i), q: new THREE.Quaternion(), s: new THREE.Vector3(s, s, s), order: 0.6 + 0.4 * hash(i) });
   }
   const cols = w.obj.map((c) => new THREE.Color(c));
-  const a = swarm(new THREE.CylinderGeometry(0.82, 1, 1, 8), gloss({ roughness: 0.35 }), twigs, (i) => C.copy(pathTwig[i] ? cols[2]! : cols[3]!), 1.2);
-  const b = swarm(new THREE.SphereGeometry(1, lite ? 10 : 16, lite ? 8 : 12), gloss({ roughness: 0.18, emissive: new THREE.Color('#ff9d00'), emissiveIntensity: 0.12 }), leaves, (i) => (i === signed ? C.copy(cols[2]!) : C.copy(cols[0]!).lerp(cols[1]!, hash(i + 3))));
+  const a = swarm(new THREE.CylinderGeometry(0.82, 1, 1, lite ? 6 : 10, 1, true), gloss({ roughness: 0.55, clearcoat: 0 }), twigs, (i) => C.copy(pathTwig[i] ? cols[2]! : cols[3]!), { kind: 'twig', glow: w.obj[0], of: (i) => [hash(i + 21), levelOf[i]! / H, pathTwig[i] ? 1 : 0, 0] }, 1.2);
+  const b = swarm(new THREE.SphereGeometry(1, lite ? 10 : 16, lite ? 8 : 12), gloss({ roughness: 0.12, clearcoat: 0, emissive: new THREE.Color('#ff9d00'), emissiveIntensity: 0.07 }), leaves, (i) => (i === signed ? C.copy(cols[2]!) : C.copy(cols[0]!).lerp(cols[1]!, hash(i + 3))), { kind: 'fruit', of: (i) => [hash(i + 71), 1, i === signed ? 1 : 0, 0], drawn: dome(lite ? 12 : 32, true) });
   const group = new THREE.Group(); group.add(a.mesh, b.mesh);
   return { group, assemble: (t) => { a.assemble(t); b.assemble(t); }, loose: [a.chaos, b.chaos] };
 }
@@ -289,13 +297,13 @@ export function createStage(canvas: HTMLCanvasElement, opts: { digits?: number[]
   Object.assign(key.shadow.camera, { left: -3.4, right: 3.4, top: 3.6, bottom: -2.4, near: 1, far: 20 });
   scene.add(key); // every other light is in the room itself
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.28 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.62; floor.receiveShadow = true; scene.add(floor);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 9.4), new THREE.ShadowMaterial({ opacity: 0.28 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(1.2, -0.62, -1); floor.receiveShadow = true; scene.add(floor);
   ground(floor.material as THREE.ShadowMaterial);
 
   // The scale: body, pan, display.
   const scaleG = new THREE.Group(); scene.add(scaleG);
-  const bodyMat = gloss({ roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.16 }); base(bodyMat);
+  const bodyMat = gloss({ roughness: 0.3, clearcoat: 0, ior: 1.55 }); base(bodyMat);
   const body = new THREE.Mesh(new RoundedBoxGeometry(3.0, 0.5, 2.1, 10, 0.2), bodyMat);
   body.position.y = -0.36; body.castShadow = body.receiveShadow = true;
   const steel = new THREE.MeshPhysicalMaterial({ color: '#f3f4f6', metalness: 1, roughness: 0.26, envMapIntensity: 1.2 }); steelPan(steel, shade);
@@ -339,6 +347,10 @@ export function createStage(canvas: HTMLCanvasElement, opts: { digits?: number[]
       s.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.castShadow = !o.userData.noCast; o.receiveShadow = true; } });
       yield;
       s.assemble(1); ghosts.set(s, yield* bake(s.group, shade)); s.assemble(0);
+      if (i === 0) { // feathers overlap many deep: lay down their depth first, so only the front one is ever shaded
+        const m = s.group.children[0] as THREE.InstancedMesh, first = new THREE.InstancedMesh(m.geometry, follow(new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), 'feather'), m.count);
+        first.instanceMatrix = m.instanceMatrix; first.frustumCulled = false; first.renderOrder = -1; s.group.add(first);
+      }
       s.group.visible = false; scene.add(s.group); made[i] = s;
       return s;
   }
@@ -367,7 +379,7 @@ export function createStage(canvas: HTMLCanvasElement, opts: { digits?: number[]
     return energy;
   }
   const pivot = { y: 0 };
-  let coin: THREE.Group | null = null;
+  let coin: THREE.Group | null = null, drawn = -1, odd = false;
 
   function render(st: StageState) {
     const w = WORLDS[st.i]!;
@@ -387,8 +399,9 @@ export function createStage(canvas: HTMLCanvasElement, opts: { digits?: number[]
     pivot.y = (1 - st.drop) * 5.2 - press + 0.03;
     shade.lift.value = pivot.y + (coin && st.coin ? 1.2 * st.coin - 1.2 : 0);
     if (coin && st.coin) { coin.position.set(0, pivot.y + 1.2 * st.coin, 0); coin.rotation.set(st.tilt, st.spin, 0); coin.scale.setScalar(st.coin); }
+    pulse.time.value = (st.time ?? 0) % 3600; pulse.wind.value = st.time === undefined ? 0 : clamp(loose * 1.5); pulse.twist.value = st.twist ?? 0; pulse.whole.value = shade.whole.value;
     sc.group.position.set(0, pivot.y, 0);
-    sc.group.rotation.set(st.tilt * 0.25, st.spin, st.tilt * 0.4);
+    sc.group.rotation.set(st.tilt * 0.25 + (st.lean?.x ?? 0), st.spin, st.tilt * 0.4 + (st.lean?.z ?? 0), 'ZXY');
     sc.group.scale.setScalar(st.scale);
     bodyMat.color.set(w.body); (lcd.material as THREE.MeshBasicMaterial).color.set(w.lcd);
     const under = floor.material as THREE.ShadowMaterial;
@@ -397,6 +410,10 @@ export function createStage(canvas: HTMLCanvasElement, opts: { digits?: number[]
     if (!opts.live) drawLcd(w, st);
     camera.fov = st.cam.fov; camera.position.set(st.cam.x, st.cam.y, st.cam.z); camera.lookAt(st.cam.tx, st.cam.ty, 0);
     camera.updateProjectionMatrix();
+    // at rest the shadow moves far too slowly to need drawing on every frame
+    const calm = !!opts.live && drawn === st.i && st.drop === 1 && st.build === 1 && !st.press && loose < 0.02 && !st.coin;
+    renderer.shadowMap.autoUpdate = !calm; if (calm && (odd = !odd)) renderer.shadowMap.needsUpdate = true;
+    drawn = st.i;
     renderer.render(scene, camera);
   }
   return {
