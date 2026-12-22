@@ -9,15 +9,16 @@ Three parts:
 1. **Harness**: one on-chain verifier program per scheme (`crates/`), fixtures, and a runner that measures real transactions (`bench/`).
 2. **Website** (`web/`): landing page, `bench` (charts, calculator, delivery routes), `weigh` (signs with throwaway keys in the browser), `method`, `token` and `brand`.
 3. **Launch kit** (`launch/`): teaser videos and posts, rendered from the site's own 3D scenes by `studio/`.
+4. **Pinned film** (`web/film.html`, `web/src/film.ts`): 45 seconds of motion design drawn in code, one dot per byte. Open `/film?play` on the dev server to watch it, or render it with `studio/pinned.mjs`. The recorded sounds are licensed from Mixkit and are not in this repository.
 
 Not built yet (future): wallet-connected demo that executes the plan on devnet from the browser, SLH-DSA and other schemes, native-syscall "what-if" estimates.
 
-## Results so far (local test validator, Solana 4.4.2)
+## Results (Solana devnet, 4.5.0, December 2026)
 
 | Scheme | Public key | Signature | One v1 transaction, all inline | Verify CU (net) |
 |---|---|---|---|---|
 | Falcon-512 | 897 B | 666 B | 1,782 B | 615,195 |
-| ML-DSA-44 | 1,312 B | 2,420 B | 3,951 B | 1,315,030 (1,314,663 to 1,315,364) |
+| ML-DSA-44 | 1,312 B | 2,420 B | 3,951 B | 1,315,094 (1,314,638 to 1,315,284) |
 | Winternitz w=16 | 32 B | 2,144 B | 2,391 B | 65,190 (56,091 to 68,820) |
 | Winternitz w=256 | 32 B | 1,088 B | 1,335 B | 557,894 (434,477 to 588,752) |
 | XMSS-SHA2_10_256 | 68 B | 2,500 B | 2,783 B | 421,539 (394,675 to 457,361) |
@@ -32,10 +33,10 @@ Net CU is the verify transaction minus an identical no-op transaction. Cost depe
 | Rust verifiers against the shared fixtures | 5 of 5 pass (`cargo test -p pq-verify --features all --test fixtures`). The Falcon fixture is also checked by a second, independent FN-DSA verifier in `bench/src/lib/fndsa.ts` |
 | On-chain, all five schemes | Valid signatures accepted; a tampered signature and a tampered message are both rejected (`npm run check`) |
 | ML-DSA-44 verifier (`crates/pq-verify/src/mldsa44.rs`) | Written for this project because the RustCrypto `ml-dsa` crate needs a 96,512-byte stack frame and SBF allows 4,096. Agrees with that crate on 300 signatures from a third implementation (@noble/post-quantum) and 11,982 damaged copies (`tests/mldsa_compare.rs`; six signatures ship as a fixture). It uses 94% of the 1.4M compute limit. **Not run** against the NIST ACVP vectors, and not audited |
-| Devnet | **Not done.** All measurements are from a local validator. Deploying needs about 0.5 devnet SOL |
+| Devnet | Deployed (addresses in `programs.json`) and measured. `results/results.json` holds the signature of every transaction sent. Medians and ranges are simulated against the same devnet programs. An earlier run on a local 4.4.2 validator gave the same readings to within a few units |
 | XMSS vs the RFC 8391 / xmss-reference known-answer tests | Verifier accepts 1,023 signatures from the authors' reference code (commit `171ccbd`) and rejects an altered copy of each; the reference accepts our fixture and rejects an altered one (`scripts/wsl-xmss-reference.sh`). Leaf 1,023 is left out: the reference signer wipes its key before using it, so that signature is void for the reference too |
 
-Say "local validator" when quoting these numbers until the devnet row is done.
+Say "devnet" when quoting these numbers. They are not mainnet measurements.
 
 ## Quick start
 

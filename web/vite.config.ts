@@ -39,6 +39,7 @@ const pages = ['index', 'bench', 'weigh', 'method', 'token', 'brand'];
 // Aliasing the same packages here keeps a single copy in the bundle.
 export default defineConfig({
   base: './',
+  appType: 'mpa', // an unknown path is a 404 here too, as it is on the live site
   plugins: [partials, complete, instant],
   resolve: {
     alias: {

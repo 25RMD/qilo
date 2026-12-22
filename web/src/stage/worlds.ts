@@ -14,7 +14,7 @@ export const WORLDS: World[] = [
     obj: ['#fffaf0', '#ffd089', '#ff6a1a', '#e23a00'], body: '#fff4e0', lcd: '#2b1300', lcdInk: '#ffc766' },
   { id: 'mldsa44', word: 'LATTICE', name: 'ML-DSA-44', line: 'The NIST standard, in a single transaction.',
     made: 'A crystal on a 4 by 4 grid, the module shape behind ML-DSA-44.',
-    sig: 2420, pk: 1312, tx: 3951, cu: 1315030,
+    sig: 2420, pk: 1312, tx: 3951, cu: 1315094,
     wall: '#9fd0fb', floor: '#6fb0f0', big: '#d2e9fe', ink: '#04224a', on: '#f2f9ff',
     obj: ['#ffffff', '#2f7df0', '#0a3fae', '#bfe2ff'], body: '#f4faff', lcd: '#04224a', lcdInk: '#a9d6ff' },
   { id: 'wots16', word: 'CHAIN', name: 'Winternitz 16', line: 'The quickest verification on the scale.',

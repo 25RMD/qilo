@@ -18,7 +18,22 @@ import type { Results } from './lib/types.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SAMPLES = Number(process.env.SAMPLES ?? 12);
-const conn = new Connection(process.env.RPC_URL ?? 'http://127.0.0.1:8899', 'confirmed');
+/** Rides out dropped connections and rate limits. Safe for sends too: a signed transaction can land only once. */
+const plainFetch = globalThis.fetch;
+globalThis.fetch = async (...args: Parameters<typeof fetch>) => {
+  for (let n = 0; ; n++) {
+    try {
+      const r = await plainFetch(...args);
+      if (r.status !== 429 || n >= 20) return r;
+    } catch (e) { if (n >= 20) throw e; }
+    await new Promise((ok) => setTimeout(ok, 1000 * 2 ** Math.min(n, 4)));
+  }
+};
+
+const RPC = process.env.RPC_URL ?? 'http://127.0.0.1:8899';
+const conn = new Connection(RPC, 'confirmed');
+/** Samples in flight at once: public endpoints limit how fast they can be called. */
+const PARALLEL = Number(process.env.PARALLEL ?? (/127\.0\.0\.1|localhost/.test(RPC) ? 12 : 3));
 const payer = await Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(join(ROOT, 'bench', '.keys', 'payer.json'), 'utf8'))));
 const programs = JSON.parse(readFileSync(join(ROOT, 'programs.json'), 'utf8')) as Record<string, string>;
 
@@ -29,8 +44,28 @@ async function build(step: Step, stage: Keypair) {
   return tx;
 }
 
+/** Sends, then polls over HTTP (no socket to lose), sending the same signed transaction again until it lands. */
+async function land(tx: VersionedTransaction) {
+  const sig = await conn.sendTransaction(tx, { preflightCommitment: 'confirmed' });
+  for (let n = 1; n <= 60; n++) {
+    await new Promise((ok) => setTimeout(ok, 1500));
+    const st = (await conn.getSignatureStatuses([sig])).value[0];
+    if (st?.err) throw new Error(`staging transaction ${sig} failed`);
+    if (st && st.confirmationStatus !== 'processed') return;
+    if (n % 6 === 0) await conn.sendTransaction(tx, { skipPreflight: true }).catch(() => {});
+  }
+  throw new Error(`staging transaction ${sig} did not land`);
+}
+
+/** Starts over with a new staging account when the network, not the verifier, got in the way. Verdicts are never retried. */
+async function tryVerify(id: SchemeId, s: Signed) {
+  for (let n = 1; ; n++) {
+    try { return await verifyOnce(id, s); } catch (e) { if (n >= 4) throw e; console.log(`  network trouble, trying again: ${(e as Error).message.slice(0, 90)}`); }
+  }
+}
+
 /** Stages pk|msg|sig on-chain, simulates the verify transaction, cleans up. */
-async function tryVerify(id: SchemeId, s: Signed): Promise<{ cu: number; err: string | null; logs: string[] }> {
+async function verifyOnce(id: SchemeId, s: Signed): Promise<{ cu: number; err: string | null; logs: string[] }> {
   const stage = await Keypair.generate();
   const space = s.publicKey.length + s.message.length + s.signature.length;
   const lamports = await conn.getMinimumBalanceForRentExemption(space); // rates differ between clusters
@@ -51,9 +86,18 @@ async function tryVerify(id: SchemeId, s: Signed): Promise<{ cu: number; err: st
         logs: r.logs ?? [],
       };
     } else {
-      await conn.confirmTransaction(await conn.sendTransaction(tx, { preflightCommitment: 'confirmed' }), 'confirmed');
+      await land(tx);
     }
   }
+  return out;
+}
+
+async function pooled<T, R>(items: T[], run: (item: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: PARALLEL }, async () => {
+    while (next < items.length) { const i = next++; out[i] = await run(items[i]!); }
+  }));
   return out;
 }
 
@@ -84,8 +128,8 @@ for (const { id } of SCHEMES) {
     const message = sha256(u32be(i));
     return key ? { publicKey: key.publicKey, message, signature: xmssSign(key, i, message) } : signWith(id as Exclude<SchemeId, 'xmss'>, message, expand(`var/${id}/${i}`, 32));
   });
-  // Each sample has its own staging account, so they can wait for confirmations side by side.
-  for (const [i, r] of (await Promise.all(signed.map((s) => tryVerify(id, s)))).entries()) {
+  // Each sample has its own staging account, so several can wait for confirmations side by side.
+  for (const [i, r] of (await pooled(signed, (s) => tryVerify(id, s))).entries()) {
     if (r.err) { bad++; console.log(`  sample ${i} failed: ${r.err}`); } else cus.push(r.cu);
   }
   cus.sort((a, b) => a - b);

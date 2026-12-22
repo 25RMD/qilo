@@ -4,4 +4,6 @@
 set -euo pipefail
 export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
-KEYPAIR="$SRC/bench/.keys/payer.json" bash "$SRC/scripts/deploy-all.sh"
+cp "$SRC/scripts/deploy-all.sh" "$HOME/pq-bench/scripts/"
+KEYPAIR="$SRC/bench/.keys/payer.json" bash "$HOME/pq-bench/scripts/deploy-all.sh"
+cp "$HOME/pq-bench/programs.json" "$SRC/programs.json"

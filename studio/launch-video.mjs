@@ -3,7 +3,8 @@
 import { chromium } from 'playwright-core';
 import ffmpeg from 'ffmpeg-static';
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
+const CU = Object.fromEntries(JSON.parse(readFileSync('../results/results.json', 'utf8')).schemes.map((s) => [s.id, s.cuRange?.median ?? s.strategies.find((x) => x.id === 'inline-v1').verify.netCu]));
 
 const tall = process.argv[2] === 'tall', sheet = process.argv.includes('--sheet');
 const W = tall ? 1080 : 1920, H = tall ? 1920 : 1080, FPS = 30, DUR = 30;
@@ -27,7 +28,7 @@ function world(i, t, len) { // one signature drops, lands and is read
   return {
     world: i, hz: seat, wordSize: H * (tall ? (i === 3 ? 0.245 : 0.29) : 0.52), // STRAND is the widest word
     wordY: tall ? H * 0.075 : (1 - out(t / 0.4)) * -60, wordFit: 0.96,
-    gl: { i, drop: inn(t / fall), press: bounce(land), spin: 0.2 + t * 0.75 * (dirs || 1), reading: out(land / 0.7), mode: 'bytes', cam: cam({ x: dirs * lerp(2.6, 1.2, k), z: cam({}).z - k * push, y: lerp(1.3, 2.1, k) }) },
+    gl: { i, time: 3 * i + t, drop: inn(t / fall), press: bounce(land), spin: 0.2 + t * 0.75 * (dirs || 1), reading: out(land / 0.7), mode: 'bytes', cam: cam({ x: dirs * lerp(2.6, 1.2, k), z: cam({}).z - k * push, y: lerp(1.3, 2.1, k) }) },
     items: [...logo(w.ink), rise({ k: 'd', s: n, x: W - M, y: M * 0.72, size: S, a: 'r', c: w.ink }, land), rise({ k: 't', s: 'byte signature', x: W - M, y: M * 0.72 + S * 0.96, size: tall ? 46 : 38, a: 'r', c: w.ink }, land - 0.1),
       rise({ k: 'd', s: w.name, x: M, y: H - M - (tall ? 100 : 58), size: tall ? 100 : 58, c: w.ink }, land - 0.06)],
   };
@@ -43,7 +44,7 @@ const SCENES = [
   [2.5, 6, (t) => { // 512 feathers assemble
     const b = out(t / 1.9), w = WO[0], k = io(t / 3.5);
     return { world: 0, hz: seat, wordSize: H * (tall ? 0.29 : 0.52), wordY: tall ? H * 0.075 : 0, wordFit: 0.96, wordO: 1,
-      gl: { i: 0, build: b, drop: 1, spin: -1.2 + t * 0.62, mode: 'bytes', reading: out((t - 0.9) / 1.1), cam: cam({ x: lerp(-3, 0, k), y: lerp(0.9, 2, k), z: cam({}).z - 0.9 + Math.sin(k * 3.14) * -0.8 }) },
+      gl: { i: 0, time: t, build: b, drop: 1, spin: -1.2 + t * 0.62, mode: 'bytes', reading: out((t - 0.9) / 1.1), cam: cam({ x: lerp(-3, 0, k), y: lerp(0.9, 2, k), z: cam({}).z - 0.9 + Math.sin(k * 3.14) * -0.8 }) },
       items: [...logo(w.ink), rise({ k: 'd', s: fmt(666 * out((t - 0.9) / 1.1)), x: W - M, y: M * 0.72, size: tall ? 230 : 190, a: 'r', c: w.ink }, t - 0.8), rise({ k: 't', s: 'byte signature', x: W - M, y: M * 0.72 + (tall ? 221 : 182), size: tall ? 46 : 38, a: 'r', c: w.ink }, t - 0.95), rise({ k: 'd', s: 'Falcon-512', x: M, y: H - M - (tall ? 100 : 58), size: tall ? 100 : 58, c: w.ink }, t - 1.1)] };
   }],
   [6, 8, (t) => world(1, t, 2)], [8, 10, (t) => world(2, t, 2)], [10, 12, (t) => world(3, t, 2)], [12, 14, (t) => world(4, t, 2)],
@@ -52,13 +53,13 @@ const SCENES = [
     return blank({ world: 1, items: [rise({ k: 'd', s: tall ? 'All five travel\nin one\ntransaction' : 'All five travel in\none transaction', x: M, y: M * 0.85, size: sz, c: w.ink }, t), { k: 'dots', x: M, y: H - M - dh - (tall ? 170 : 0), w: dw, h: dh, n: 3951 * k, cols }, rise({ k: 'd', s: fmt(3951 * k), x: tall ? M : W - M, y: tall ? H - M - 130 : M * 0.85, size: tall ? 130 : 128, a: tall ? 'l' : 'r', c: w.ink }, t - 0.2), rise({ k: 't', s: 'of 4,096 bytes', x: W - M, y: tall ? H - M - 74 : M * 0.85 + 138, size: tall ? 46 : 40, a: 'r', c: w.ink }, t - 0.3)] });
   }],
   [17.5, 21, (t) => { // type weight is compute
-    const R = [[2, 65190], [4, 421539], [3, 557894], [0, 615195]], top = tall ? 400 : 190, foot = tall ? 150 : 74, h = (H - top - foot) / 4;
+    const R = [[2, CU.wots16], [4, CU.xmss], [3, CU.wots256], [0, CU.falcon512], [1, CU.mldsa44]], top = tall ? 400 : 190, foot = tall ? 150 : 74, h = (H - top - foot) / R.length;
     return blank({ world: 0, wall: '#10131a', items: [rise({ k: 'd', s: tall ? 'Heavier type,\nmore compute' : 'Heavier type, more compute', x: M, y: tall ? 130 : 62, size: tall ? 118 : 88, c: '#fff' }, t), ...R.flatMap(([i, cu], r) => {
-      const w = WO[i], d = 0.12 + r * 0.12, k = io((t - d) / 1.15), y = top + r * h, sz = tall ? 112 : 162;
+      const w = WO[i], d = 0.12 + r * 0.12, k = io((t - d) / 1.15), y = top + r * h, sz = tall ? 112 : 128;
       return [{ k: 'box', x: 0, y, w: W * out((t - d * 0.6) / 0.4), h: h + 1, bg: w.wall }, { k: 'box', x: 0, y, w: (W * cu * k) / 1.4e6, h: h + 1, bg: i === 4 ? '#2c5296' : w.floor },
-        { k: 'd', s: w.name, x: M, y: y + (tall ? h * 0.16 : (h - sz) / 2 + 6), size: sz, wt: Math.round(lerp(100, 150 + 750 * (cu / 615195), k)), c: w.ink, o: c01((t - d) / 0.15) },
+        { k: 'd', s: w.name, x: M, y: y + (tall ? h * 0.16 : (h - sz) / 2 + 6), size: sz, wt: Math.round(lerp(100, 150 + 750 * (cu / CU.mldsa44), k)), c: w.ink, o: c01((t - d) / 0.15) },
         { k: 'd', s: fmt(cu * k), x: tall ? M : W - M, y: tall ? y + h * 0.6 : y + h / 2 - 40, size: tall ? 80 : 72, a: tall ? 'l' : 'r', c: w.ink, o: c01((t - d) / 0.15) }];
-    }), { k: 't', s: 'Net compute units per verification. Local Solana 4.4.2 validator.', x: M, y: H - foot + (tall ? 46 : 18), size: tall ? 31 : 29, c: '#fff', o: c01((t - 0.5) / 0.3) }] });
+    }), { k: 't', s: 'Net compute units per verification, measured on Solana devnet.', x: M, y: H - foot + (tall ? 46 : 18), size: tall ? 31 : 29, c: '#fff', o: c01((t - 0.5) / 0.3) }] });
   }],
   [21, 24, (t) => { // the weave
     const w = WO[3], s = 'satoshi', sz = tall ? 150 : 128, y = tall ? 560 : 300;
@@ -91,7 +92,7 @@ mkdirSync('../launch/video', { recursive: true });
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: W, height: H } });
 p.on('pageerror', (e) => console.log('ERR', e.message));
-await p.goto('http://localhost:5173/poster.html'); await p.waitForFunction(() => document.title === 'ready', null, { timeout: 90000 });
+await p.routeWebSocket(/.*/, () => {}); await p.goto('http://localhost:5173/poster.html'); await p.waitForFunction(() => document.title === 'ready', null, { timeout: 90000 });
 WO = await p.evaluate(() => window.WORLDS);
 const snap = async (t, o) => { await p.evaluate((s) => window.poster(s), frame(t)); return p.screenshot({ type: 'jpeg', quality: 95, ...o }); };
 if (sheet) {

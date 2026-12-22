@@ -13,6 +13,15 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const swatch = (id: SchemeId) => `<span class="sw" style="background:var(--series-${SLOT[id]})"></span>`;
 
+/** Solana Explorer, for readings taken on the public test cluster. */
+const explore = (kind: 'tx' | 'address', id: string | null | undefined, text: string) =>
+  id && state.data.results?.cluster === 'devnet' ? `<a href="https://explorer.solana.com/${kind}/${esc(id)}?cluster=devnet" target="_blank" rel="noopener">${text}</a>` : text;
+/** The reading above it is a median, so the link carries the total its own transaction shows. */
+const proof = (st?: StrategyResult) => {
+  const tx = st?.txs.find((t) => t.role === 'verify');
+  return tx?.signature && tx.computeUnits && state.data.results?.cluster === 'devnet' ? `<div style="font-size:12px">${explore('tx', tx.signature, `one transaction: ${fmt(tx.computeUnits)}`)}</div>` : '';
+};
+
 const state = { data: null as unknown as Loaded, pick: 'inline-v1' as Pick, mu: 0, perDay: 100_000, usd: 0 };
 
 /* ----------------------------- helpers ----------------------------- */
@@ -41,7 +50,7 @@ function renderBanner() {
   el.className = `banner ${mode}`;
   const when = results ? new Date(results.generatedAt).toLocaleString() : '';
   el.innerHTML = {
-    live: `<b>Measured on ${esc(results?.cluster ?? '')}</b>Solana ${esc(results?.solanaCore ?? '?')} · ${esc(when)}. ${results?.cluster === 'devnet' ? 'Transaction signatures are in the raw results file, so you can look each one up.' : 'Real programs, real transactions. Devnet readings come next.'}`,
+    live: `<b>Measured on ${esc(results?.cluster ?? '')}</b>Solana ${esc(results?.solanaCore ?? '?')} · ${esc(when)}. ${results?.cluster === 'devnet' ? 'Under each compute reading is a link to one of its transactions on Solana Explorer. The transaction shows total compute; the reading subtracts the empty twin.' : 'Real programs, real transactions. Devnet readings come next.'}`,
     dry: `<b>Offline plan — compute readings up next.</b> Sizes, transaction counts and base fees below are exact; compute figures appear once the benchmark has run on devnet.`,
     sample: `<b>SYNTHETIC SAMPLE (dev only).</b> Compute numbers are placeholders used to test the layout. They are not measurements.`,
     none: `<b>No results found.</b> Run <code>npm run bench -- --dry</code> in <code>bench/</code> to generate the offline plan, then reload.`,
@@ -66,7 +75,7 @@ function renderSummary() {
         <td>${st ? esc(STRATEGY_LABEL[st.id]) : '—'}</td>
         <td class="n">${st?.totals ? st.totals.perVerify.transactions : '—'}</td>
         <td class="n">${st?.totals ? fmt(st.totals.perVerify.bytesOnWire) + ' B' : '—'}</td>
-        <td class="n">${cu != null ? `${fmt(cu)}${range(result)}` : `<span class="muted">${dry || st?.status === 'stack_exceeded' ? 'up next' : '—'}</span>`}</td>
+        <td class="n">${cu != null ? `${fmt(cu)}${range(result)}${proof(st)}` : `<span class="muted">${dry || st?.status === 'stack_exceeded' ? 'up next' : '—'}</span>`}</td>
         <td class="n">${fee ? `${fmt(fee.lamports)}${fee.partial ? '+' : ''} <span class="muted">lamports</span>` : '—'}</td>
         <td>${statusCell(st, dry)}</td></tr>`;
     })
@@ -154,7 +163,7 @@ function renderMatrix() {
       const st = result?.strategies.find((s) => s.id === 'buffer');
       const p = result?.program;
       return `<tr><td>${swatch(info.id)}<strong>${esc(info.name)}</strong></td>
-        <td class="n">${p?.sizeBytes ? fmt(p.sizeBytes) + ' B' : '<span class="muted">not built</span>'}</td>
+        <td class="n">${p?.sizeBytes ? explore('address', p.programId, fmt(p.sizeBytes) + ' B') : '<span class="muted">not built</span>'}</td>
         <td class="n">${p?.deployRentLamports ? sol(p.deployRentLamports) + ' SOL' : '—'}</td>
         <td class="n">${st?.totals ? fmt(st.stagingAccountBytes) + ' B' : '—'}</td>
         <td class="n">${st?.totals ? sol(st.totals.setup.refundableRentLamports) + ' SOL' : '—'}</td></tr>`;
