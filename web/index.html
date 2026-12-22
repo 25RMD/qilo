@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!--include:head-->
+  <script>
+    // the splash plays on every arrival and every refresh; moving around inside the site skips it
+    (function () {
+      var n = performance.getEntriesByType('navigation')[0], t = n ? n.type : 'navigate';
+      var inside = t === 'back_forward' || (t !== 'reload' && document.referrer.indexOf(location.origin + '/') === 0);
+      if (!inside) { document.documentElement.classList.add('splashing'); history.scrollRestoration = 'manual'; }
+    })();
+  </script>
+  <style>
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
+    .splash { display: none; }
+    .splashing { overflow: hidden; background: #10131a; }
+    .splashing .splash { display: block; position: fixed; inset: 0; z-index: 100; background: #10131a; }
+    .splashing .splash.open { background: none; }
+    .splash canvas { display: block; width: 100%; height: 100%; }
+    .splash .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .splashing .nav { visibility: hidden; }
+  </style>
+  <title>Qilo: post-quantum signatures, weighed on Solana</title>
+  <meta name="description" content="Qilo weighs Falcon, ML-DSA, Winternitz and XMSS signatures on Solana: bytes, compute and fees, measured with real verifier programs and open to everyone." />
+  <meta property="og:title" content="Qilo: post-quantum signatures, weighed." />
+</head>
+<body>
+  <div class="splash" id="splash" role="status"><canvas aria-hidden="true"></canvas><span class="sr">Loading Qilo</span></div>
+  <script><!--include:splash.js--></script>
+  <noscript><style>.splash { display: none !important; } .splashing { overflow: auto !important; }</style></noscript>
+  <!--include:header-->
+  <main id="main">
+    <section class="worlds" id="worlds" aria-label="Five signatures on the scale">
+      <div class="stage" id="stage">
+        <div class="layer" id="back"></div>
+        <canvas id="set" aria-label="A 3D sculpture of the selected signature scheme resting on a precision scale. Move across it to stir the parts, click to scatter them, drag to turn it." role="img"></canvas>
+        <div class="copy"><h1>Post-quantum signatures, weighed.</h1><p>Qilo measures the bytes, compute and fees of quantum-ready signatures on Solana.</p></div>
+        <div class="spec" aria-live="polite">
+          <div><div class="big" id="s-sig">666</div><span>byte signature</span></div>
+          <div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" pathLength="360" stroke-dasharray="240 360"/><circle class="arc" id="s-arc" cx="60" cy="60" r="52" pathLength="360" stroke-dasharray="240 360" stroke-dashoffset="240"/></svg><strong id="s-pct">44%</strong></div>
+          <small id="s-note">of one transaction's compute</small>
+        </div>
+        <div class="made"><strong id="m-name">Falcon-512</strong><p id="m-text"></p></div>
+        <div class="picker" id="picker" role="group" aria-label="Choose a signature"></div>
+      </div>
+    </section>
+
+    <section class="s tx" id="tx">
+      <div class="split"><h2 data-in>All five travel in one transaction</h2><p class="lede" data-in style="--d:1">Each dot is one byte. Solana's v1 transactions carry 4,096 of them, so key, message and signature arrive together.</p></div>
+      <div class="tabs" id="tx-tabs" role="group" aria-label="Choose a signature"></div>
+      <canvas id="dots" width="1280" height="320" role="img" aria-label="4,096 dots, coloured by what each byte carries"></canvas>
+      <dl class="parts" id="parts"></dl>
+    </section>
+
+    <section class="s heavy" id="heavy">
+      <div class="split"><h2 data-in>Heavier type, more compute</h2><p class="lede" data-in style="--d:1">Letter weight and colour width follow the compute units one verification uses, out of the 1.4 million a transaction can hold.</p></div>
+      <ol id="rows"></ol>
+    </section>
+
+    <section class="s weave" id="weave">
+      <div class="split"><h2 data-in>Sign your name, see its weave</h2><form data-in style="--d:1" id="weave-form"><input id="weave-in" maxlength="28" value="satoshi" aria-label="Your name" autocomplete="off" spellcheck="false" /><button class="btn" type="submit">Sign it</button></form></div>
+      <canvas id="weave-cv" width="2400" height="1000" role="img" aria-label="Your name's signature drawn as 67 hash chains"></canvas>
+      <div class="weave-foot"><p id="weave-note"></p><button class="btn" type="button" id="weave-save">Save your weave</button></div>
+    </section>
+
+    <section class="s" id="how">
+      <div class="split"><h2 data-in>Weighed the way a lab would</h2><p class="lede" data-in style="--d:1">A real verifier program, a real transaction and a zeroed scale behind every compute reading.</p></div>
+      <ol class="steps">
+        <li data-in><figure><img src="./stills/place.webp" alt="The Falcon sculpture descending onto the scale" width="1600" height="1000" loading="lazy" /></figure><div><h3>Place</h3><p>Each scheme gets its own verifier, compiled for Solana. It receives a genuine key, message and signature.</p></div></li>
+        <li data-in><figure><img src="./stills/zero.webp" alt="The empty scale reading zero" width="1600" height="1000" loading="lazy" /></figure><div><h3>Zero</h3><p>An identical transaction runs with an empty program. Its compute is subtracted, so the reading is purely the signature.</p></div></li>
+        <li data-in><figure><img src="./stills/read.webp" alt="The Winternitz 256 ring on the scale, showing its compute reading" width="1600" height="1000" loading="lazy" /></figure><div><h3>Read</h3><p>The number goes on the bench. Today's readings come from a local Solana 4.4.2 validator, and the open harness repeats them all.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="s next">
+      <img data-in src="./stills/xmss-cut.webp" alt="The XMSS hash tree sculpture on the scale" width="1200" height="1200" loading="lazy" />
+      <div><h2 data-in>Next on the scale</h2><ul>
+        <li data-in><strong>Devnet readings</strong>The same programs on Solana's public test cluster.</li>
+        <li data-in><strong>Lighter verifiers</strong>Tuning that brings compute readings down, starting with ML-DSA-44.</li>
+        <li data-in><strong>SLH-DSA and more schemes</strong>New signatures, new sculptures, same scale.</li>
+        <li data-in><strong>Syscall view</strong>Preview how native support would change each reading.</li>
+      </ul></div>
+    </section>
+
+    <section class="s coin"><div><h2 data-in>The coin behind the bench</h2><p class="lede" data-in style="--d:1">QILO launches on pump.fun to fund hosting and development. Every reading stays open to everyone.</p><a class="btn" data-in style="--d:2" href="./token">See the token</a></div><img data-in src="./brand/coin.webp" alt="The QILO coin" width="1000" height="1000" loading="lazy" /></section>
+  </main>
+  <!--include:footer-->
+  <script type="module" src="/src/home.ts"></script>
+</body>
+</html>

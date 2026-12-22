@@ -1,0 +1,16 @@
+target/
+out/
+node_modules/
+dist/
+.vercel/
+*.log
+.env*
+
+# Wallet and program keys: never commit
+.keys/
+**/keys/*.json
+
+# Renders and drafts
+launch/
+studio/tmp/
+.taste-skill/

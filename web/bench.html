@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" style="--p-wall:#ffa51f;--p-ink:#2b1300">
+<head>
+  <!--include:head-->
+  <link rel="stylesheet" href="/src/data.css" />
+  <title>The bench: every reading | Qilo</title>
+  <meta name="description" content="Bytes, compute units and fees for five post-quantum signature schemes on Solana." />
+  <meta property="og:title" content="The bench: every reading | Qilo" />
+  <script type="module" blocking="render" src="/src/bench.ts"></script>
+</head>
+<body>
+  <!--include:header-->
+  <main id="main">
+    <section class="page-top" style="--p-wall:#ffa51f;--p-ink:#2b1300"><h1>The bench</h1><div id="banner" class="banner" role="status"></div></section>
+    <section class="board" id="results">
+      <h2>Every reading</h2>
+      <div class="controls" role="group" aria-label="Assumptions"><label>Delivery route<select id="pick"><option value="best">Best route</option><option value="inline-v1" selected>v1 inline</option><option value="account-pk-v1">v1, key in account</option><option value="inline">Legacy inline</option><option value="account-pk">Legacy, key in account</option><option value="buffer">Legacy, chunked buffer</option></select></label><label>Priority fee, µ-lamports per CU<input id="mu" type="number" min="0" step="1000" value="0" inputmode="numeric" /></label><span class="hint" id="pick-hint"></span></div>
+      <div id="summary" class="tablewrap"></div>
+      <div class="grid2"><div id="c-bytes"></div><div id="c-tx"></div><div id="c-cu"></div><div id="c-fee"></div></div>
+      <h2 id="calc">What would it cost you?</h2>
+      <p>Set your daily volume. The route and priority fee above apply here too. With a priority fee of 0, every single-transaction scheme costs the same as Ed25519; raise it to see compute make the difference.</p>
+      <div class="controls"><label>Verifications per day<input id="perday" type="number" min="1" step="1000" value="100000" inputmode="numeric" /></label><label>SOL price in USD<input id="usd" type="number" min="0" step="1" placeholder="Optional" inputmode="decimal" /></label></div>
+      <div id="calc-out" class="tablewrap"></div>
+      <h2>Ways to deliver a signature</h2>
+      <p>Legacy transactions hold 1,232 bytes. The v1 format, live on mainnet and devnet, holds 4,096 and takes every scheme here in one go.</p>
+      <div id="matrix" class="tablewrap"></div>
+      <h2>One-time costs</h2>
+      <p>Rent comes back when an account closes. Figures use the current 2,575 lamports per byte.</p>
+      <div id="onetime" class="tablewrap"></div>
+    </section>
+    <div id="tip" class="tip" hidden></div>
+  </main>
+  <!--include:footer-->
+</body>
+</html>

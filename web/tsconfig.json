@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true, "noEmit": true, "strict": true, "skipLibCheck": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["vite/client"],
+    "paths": {
+      "@bench/*": ["../bench/src/lib/*"],
+      "@solana/web3.js": ["../bench/node_modules/@solana/web3.js"]
+    }
+  },
+  "include": ["src", "../bench/src/lib"]
+}

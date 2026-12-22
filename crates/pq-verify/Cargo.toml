@@ -1,0 +1,34 @@
+[package]
+name = "pq-verify"
+version = "0.1.0"
+license = "MIT"
+edition = "2021"
+description = "Post-quantum signature verifiers (Falcon-512, ML-DSA-44, Winternitz, XMSS) used by the Solana benchmark program"
+publish = false
+
+[features]
+default = []
+falcon512 = ["dep:fn-dsa-vrfy"]
+mldsa44 = []
+wots = ["dep:solana-sha256-hasher"]
+xmss = ["dep:solana-sha256-hasher"]
+# Everything, for host-side tests.
+all = ["falcon512", "mldsa44", "wots", "xmss"]
+
+[dependencies]
+fn-dsa-vrfy = { version = "0.4.0", optional = true }
+solana-sha256-hasher = { version = "3.1.0", optional = true }
+
+[dev-dependencies]
+# A second, independent ML-DSA verifier to compare ours with. Its stack frames are too large for on-chain use.
+ml-dsa = { version = "0.1.3", default-features = false }
+# Off-chain there is no sha256 syscall, so host tests need the software implementation.
+solana-sha256-hasher = { version = "3.1.0", features = ["sha2"] }
+fn-dsa-kgen = "0.4.0"
+fn-dsa-sign = "0.4.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[example]]
+name = "gen_falcon"
+required-features = ["falcon512"]

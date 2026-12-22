@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>poster</title>
+<!-- Dev-only canvas for brand graphics, launch posts and the teaser. studio/*.mjs drives it. -->
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #p { position: relative; overflow: hidden; font-family: 'Instrument Sans Variable'; }
+  #p > * { position: absolute; }
+  #floor { left: 0; right: 0; bottom: 0; }
+  #word { left: 50%; transform: translateX(-50%); font-family: 'Anybody Variable'; font-weight: 900; line-height: .78; letter-spacing: -.035em; white-space: nowrap; }
+  #gl { inset: 0; }
+  #ui { inset: 0; }
+  #ui * { position: absolute; margin: 0; }
+  .d { font-family: 'Anybody Variable'; font-weight: 800; letter-spacing: -.03em; line-height: .94; white-space: pre; }
+  .t { font-weight: 550; line-height: 1.3; white-space: pre; }
+</style>
+<div id="p"><div id="floor"></div><div id="word"></div><canvas id="gl"></canvas><div id="ui"></div></div>
+<script type="module" src="/src/poster.ts"></script>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" style="--p-wall:#8fdcae;--p-ink:#03301c">
+<head>
+  <!--include:head-->
+  <link rel="stylesheet" href="/src/data.css" />
+  <title>Weigh your own message | Qilo</title>
+  <meta name="description" content="Sign any message with a post-quantum scheme in your browser and see its exact size and delivery plan." />
+  <meta property="og:title" content="Weigh your own message | Qilo" />
+</head>
+<body>
+  <!--include:header-->
+  <main id="main">
+    
+    <section class="weigh-top"><div><h1>Weigh your own words</h1><p class="lede">Type a message, pick a scheme and sign it right here. Fresh keys are made in your browser and everything stays on your device.</p>
+      <div class="controls"><label class="grow">Message<input id="d-msg" type="text" value="gm from the quantum age" maxlength="200" /></label><label>Scheme<select id="d-scheme"></select></label><button id="d-run" type="button" class="btn">Sign and weigh</button></div></div>
+      <div id="w-stage"><canvas id="w-set" role="img" aria-label="3D sculpture of the chosen signature scheme on the scale"></canvas></div></section>
+    <section class="board"><h2>Your signature on the scale</h2><div id="d-out" aria-live="polite"></div></section>
+  </main>
+  <!--include:footer-->
+  <script type="module" src="/src/weigh.ts"></script>
+</body>
+</html>

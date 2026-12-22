@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>lab</title><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{position:absolute;inset:0}</style><canvas id="c"></canvas>
+<script type="module">
+import '@fontsource-variable/anybody/standard.css';
+import {createStage,DEFAULT} from '/src/stage/stage.ts'; import {digitsOf} from '/src/weave.ts';
+await Promise.all(['900','800','600'].map(w=>document.fonts.load(w+' 100px "Anybody Variable"')));
+const c=document.getElementById('c'),s=createStage(c,{preserve:true,shadow:4096,digits:digitsOf('Qilo')});
+window.shot=(w,h,o)=>{c.style.cssText=`width:${w}px;height:${h}px`;s.resize(w,h,1);s.render({...DEFAULT,...o,cam:{...DEFAULT.cam,...(o.cam||{})}});};
+document.title='ready';
+</script>

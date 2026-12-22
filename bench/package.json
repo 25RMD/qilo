@@ -1,0 +1,25 @@
+{
+  "name": "pq-bench",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Post-quantum signature cost benchmark for Solana: fixtures, devnet runner, fee model",
+  "scripts": {
+    "fixtures": "tsx src/gen-fixtures.ts",
+    "test": "tsx --test test/*.test.ts",
+    "bench": "tsx src/run.ts",
+    "check": "tsx src/check-onchain.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@noble/post-quantum": "^0.8.0",
+    "@solana/web3.js": "^3.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

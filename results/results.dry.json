@@ -1,0 +1,1668 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T21:02:57.986Z",
+  "cluster": "offline",
+  "solanaCore": null,
+  "dryRun": true,
+  "notes": [
+    "DRY RUN: transaction counts and sizes are computed offline. No compute units or fees were measured."
+  ],
+  "schemes": [
+    {
+      "id": "falcon512",
+      "program": {
+        "programId": "2wSXtzdRLQmPtSnW2sU54mjK7G2e7zimScX7zzTQj2Th",
+        "sizeBytes": 35016,
+        "deployRentLamports": 91033975
+      },
+      "strategies": [
+        {
+          "id": "inline-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 1782,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 1782,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 1595,
+          "stagingAccountBytes": 0,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 1782,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 0,
+              "baseFeeLamports": 0,
+              "refundableRentLamports": 0
+            }
+          }
+        },
+        {
+          "id": "account-pk-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 332,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 1117,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 918,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 918,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 217,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 698,
+          "stagingAccountBytes": 897,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 918,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 2,
+              "baseFeeLamports": 15000,
+              "refundableRentLamports": 2639375
+            }
+          }
+        },
+        {
+          "id": "inline",
+          "status": "tx_too_large",
+          "note": "verify transaction is 1814 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 1814,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 1814,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 1595,
+          "stagingAccountBytes": 0,
+          "totals": null
+        },
+        {
+          "id": "account-pk",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 1105,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 950,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 950,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 698,
+          "stagingAccountBytes": 897,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 950,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 2,
+              "baseFeeLamports": 15000,
+              "refundableRentLamports": 2639375
+            }
+          }
+        },
+        {
+          "id": "buffer",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 779,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 251,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 251,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 1595,
+          "stagingAccountBytes": 1595,
+          "totals": {
+            "perVerify": {
+              "transactions": 3,
+              "bytesOnWire": 2262,
+              "baseFeeLamports": 15000
+            },
+            "setup": {
+              "transactions": 1,
+              "baseFeeLamports": 10000,
+              "refundableRentLamports": 4436725
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mldsa44",
+      "program": {
+        "programId": "8MB8Wo8CiZAqjYbVoJgduJRPJMCbfJCjedyrvtVwuDNS",
+        "sizeBytes": 72552,
+        "deployRentLamports": 187689175
+      },
+      "strategies": [
+        {
+          "id": "inline-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 3951,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 3951,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 3764,
+          "stagingAccountBytes": 0,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 3951,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 0,
+              "baseFeeLamports": 0,
+              "refundableRentLamports": 0
+            }
+          }
+        },
+        {
+          "id": "account-pk-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 332,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 1532,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2672,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2672,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 217,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2452,
+          "stagingAccountBytes": 1312,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 2672,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 2,
+              "baseFeeLamports": 15000,
+              "refundableRentLamports": 3708000
+            }
+          }
+        },
+        {
+          "id": "inline",
+          "status": "tx_too_large",
+          "note": "verify transaction is 3983 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 3983,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 3983,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 3764,
+          "stagingAccountBytes": 0,
+          "totals": null
+        },
+        {
+          "id": "account-pk",
+          "status": "tx_too_large",
+          "note": "verify transaction is 2704 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 496,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2704,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2704,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2452,
+          "stagingAccountBytes": 1312,
+          "totals": null
+        },
+        {
+          "id": "buffer",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 900,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 251,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 251,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 3764,
+          "stagingAccountBytes": 3764,
+          "totals": {
+            "perVerify": {
+              "transactions": 5,
+              "bytesOnWire": 4847,
+              "baseFeeLamports": 25000
+            },
+            "setup": {
+              "transactions": 1,
+              "baseFeeLamports": 10000,
+              "refundableRentLamports": 10021900
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wots16",
+      "program": {
+        "programId": "G6NmbASA2C2a6N8ey7BDy6Vjy4FNHjkLsLnKjarXTSn7",
+        "sizeBytes": 14024,
+        "deployRentLamports": 36979575
+      },
+      "strategies": [
+        {
+          "id": "inline-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2391,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2391,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2208,
+          "stagingAccountBytes": 0,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 2391,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 0,
+              "baseFeeLamports": 0,
+              "refundableRentLamports": 0
+            }
+          }
+        },
+        {
+          "id": "account-pk-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 332,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 252,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2392,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2392,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 217,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2176,
+          "stagingAccountBytes": 32,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 2392,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 2,
+              "baseFeeLamports": 15000,
+              "refundableRentLamports": 412000
+            }
+          }
+        },
+        {
+          "id": "inline",
+          "status": "tx_too_large",
+          "note": "verify transaction is 2419 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2419,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2419,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2208,
+          "stagingAccountBytes": 0,
+          "totals": null
+        },
+        {
+          "id": "account-pk",
+          "status": "tx_too_large",
+          "note": "verify transaction is 2420 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 239,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2420,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2420,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2176,
+          "stagingAccountBytes": 32,
+          "totals": null
+        },
+        {
+          "id": "buffer",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 368,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 243,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 243,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2208,
+          "stagingAccountBytes": 2208,
+          "totals": {
+            "perVerify": {
+              "transactions": 4,
+              "bytesOnWire": 3075,
+              "baseFeeLamports": 20000
+            },
+            "setup": {
+              "transactions": 1,
+              "baseFeeLamports": 10000,
+              "refundableRentLamports": 6015200
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wots256",
+      "program": {
+        "programId": "92sRyxUhfNmXyGE3AnrpDV2844UTVbXbsBLZndWxRFq8",
+        "sizeBytes": 14904,
+        "deployRentLamports": 39245575
+      },
+      "strategies": [
+        {
+          "id": "inline-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 1335,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 1335,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 1152,
+          "stagingAccountBytes": 0,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 1335,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 0,
+              "baseFeeLamports": 0,
+              "refundableRentLamports": 0
+            }
+          }
+        },
+        {
+          "id": "account-pk-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 332,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 252,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 1336,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 1336,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 217,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 1120,
+          "stagingAccountBytes": 32,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 1336,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 2,
+              "baseFeeLamports": 15000,
+              "refundableRentLamports": 412000
+            }
+          }
+        },
+        {
+          "id": "inline",
+          "status": "tx_too_large",
+          "note": "verify transaction is 1363 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 1363,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 1363,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 1152,
+          "stagingAccountBytes": 0,
+          "totals": null
+        },
+        {
+          "id": "account-pk",
+          "status": "tx_too_large",
+          "note": "verify transaction is 1364 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 239,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 1364,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 1364,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 1120,
+          "stagingAccountBytes": 32,
+          "totals": null
+        },
+        {
+          "id": "buffer",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 336,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 243,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 243,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 1152,
+          "stagingAccountBytes": 1152,
+          "totals": {
+            "perVerify": {
+              "transactions": 3,
+              "bytesOnWire": 1811,
+              "baseFeeLamports": 15000
+            },
+            "setup": {
+              "transactions": 1,
+              "baseFeeLamports": 10000,
+              "refundableRentLamports": 3296000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "xmss",
+      "program": {
+        "programId": "BXoeTj4wsN1ZVRXAgMLFGA6sozMhZDN4ix9NXYtEBZPm",
+        "sizeBytes": 20896,
+        "deployRentLamports": 54674975
+      },
+      "strategies": [
+        {
+          "id": "inline-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2783,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2783,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2600,
+          "stagingAccountBytes": 0,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 2783,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 0,
+              "baseFeeLamports": 0,
+              "refundableRentLamports": 0
+            }
+          }
+        },
+        {
+          "id": "account-pk-v1",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 332,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 288,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2748,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2748,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 217,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2532,
+          "stagingAccountBytes": 68,
+          "totals": {
+            "perVerify": {
+              "transactions": 1,
+              "bytesOnWire": 2748,
+              "baseFeeLamports": 5000
+            },
+            "setup": {
+              "transactions": 2,
+              "baseFeeLamports": 15000,
+              "refundableRentLamports": 504700
+            }
+          }
+        },
+        {
+          "id": "inline",
+          "status": "tx_too_large",
+          "note": "verify transaction is 2811 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2811,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2811,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2600,
+          "stagingAccountBytes": 0,
+          "totals": null
+        },
+        {
+          "id": "account-pk",
+          "status": "tx_too_large",
+          "note": "verify transaction is 2776 bytes, limit is 1232",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": true,
+              "sizeBytes": 275,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 2776,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 2776,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2532,
+          "stagingAccountBytes": 68,
+          "totals": null
+        },
+        {
+          "id": "buffer",
+          "status": "not_run",
+          "note": "",
+          "txs": [
+            {
+              "role": "create",
+              "oneTime": true,
+              "sizeBytes": 319,
+              "signers": 2,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 10000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 1232,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "write",
+              "oneTime": false,
+              "sizeBytes": 760,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "verify",
+              "oneTime": false,
+              "sizeBytes": 243,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "noop-baseline",
+              "oneTime": false,
+              "sizeBytes": 243,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            },
+            {
+              "role": "close",
+              "oneTime": true,
+              "sizeBytes": 204,
+              "signers": 1,
+              "computeUnits": null,
+              "cuLimit": null,
+              "feeLamports": 5000,
+              "signature": null,
+              "error": null
+            }
+          ],
+          "verify": null,
+          "stagedBytes": 2600,
+          "stagingAccountBytes": 2600,
+          "totals": {
+            "perVerify": {
+              "transactions": 4,
+              "bytesOnWire": 3467,
+              "baseFeeLamports": 20000
+            },
+            "setup": {
+              "transactions": 1,
+              "baseFeeLamports": 10000,
+              "refundableRentLamports": 7024600
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

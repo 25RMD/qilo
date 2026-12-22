@@ -1,0 +1,28 @@
+:root { --surface-1: #fff; --surface-2: #e9ede8; --text-primary: #10131a; --text-secondary: #4d5461; --grid: #dfe4dd; --line: #cfd5cd; --series-1: #f58204; --series-2: #2f7df0; --series-3: #0c9a58; --series-4: #ff2f6e; --series-5: #17305c; }
+.muted { color: var(--text-secondary); } .narrow { max-width: 68ch; } td .muted { font-size: 15px; }
+td.n, .val { font-variant-numeric: tabular-nums; }
+.board { padding: clamp(40px, 5vw, 72px) var(--gut); }
+.board h2 { font-size: clamp(30px, 3.6vw, 58px); margin: clamp(72px, 8vw, 120px) 0 22px; } .board > h2:first-child { margin-top: 0; }
+.board h2 + p { margin: -6px 0 26px; max-width: 64ch; }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 18px; margin-bottom: 26px; }
+.controls label { display: grid; gap: 7px; font-weight: 600; font-size: 16px; } .controls .grow { flex: 1 1 260px; }
+.controls input, .controls select { height: 52px; border: 0; border-radius: 99px; padding: 0 22px; background: var(--white); min-width: 190px; font-weight: 500; }
+.controls .btn { min-height: 52px; } .hint { font-size: 16px; max-width: 42ch; padding-bottom: 12px; }
+.tablewrap { overflow-x: auto; background: var(--surface-1); margin-bottom: 26px; border-radius: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; } th, td { text-align: left; padding: 15px 18px; white-space: nowrap; }
+th { font-weight: 600; background: var(--surface-2); } tbody tr:nth-child(even) { background: #f7f9f6; } td strong { font: 750 18px/1.2 var(--display); letter-spacing: -.015em; }
+td.n, th.n { text-align: right; } .sw { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 10px; vertical-align: -1px; }
+.cell { display: inline-flex; gap: 6px; align-items: baseline; } .cell.ok { color: #04693a; font-weight: 600; } .soft { color: var(--text-secondary); } .no { color: #a1260d; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.chart { background: var(--surface-1); padding: 26px 26px 16px; border-radius: 4px; } .chart h3 { font-size: 23px; } .chart figcaption p { margin: 7px 0 12px; font-size: 16px; color: var(--text-secondary); }
+.chart svg { width: 100%; height: auto; overflow: visible; } .chart text { font: 500 13.5px var(--text); fill: var(--text-primary); } .chart .val { font-weight: 700; } .chart .miss, .chart .reftxt { fill: var(--text-secondary); font-size: 12.5px; }
+.chart .axis { stroke: var(--grid); } .chart .ref { stroke: var(--text-secondary); stroke-dasharray: 4 4; opacity: .7; } .chart .hit { fill: transparent; } .chart .row:hover .hit, .chart .row:focus .hit { fill: rgb(16 19 26 / .05); } .chart .row:focus { outline: none; }
+.tv { margin-top: 8px; font-size: 16px; } .tv summary { cursor: pointer; padding: 8px 0; } .tv table { margin-top: 8px; } .tv pre { font: 14px/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; word-break: break-all; background: var(--surface-1); padding: 20px; max-height: 340px; overflow: auto; }
+.tip { position: fixed; z-index: 30; pointer-events: none; background: var(--ink); color: var(--white); border-radius: 10px; padding: 11px 15px; font-size: 15px; max-width: 300px; } .tip b { display: block; }
+.banner { font-size: 17px; max-width: 50ch; } .banner b { display: block; font: 750 22px/1.15 var(--display); letter-spacing: -.02em; margin-bottom: 6px; }
+.weigh-top { display: grid; grid-template-columns: 1fr 1fr; min-height: 92svh; background: var(--p-wall); color: var(--p-ink); transition: background .6s, color .6s; } .weigh-top > div:first-child { padding: clamp(120px, 11vw, 170px) var(--gut) 60px; align-self: center; } .weigh-top h1 { font-size: clamp(42px, 6.2vw, 104px); line-height: .9; margin-bottom: 22px; }
+.weigh-top .controls { margin: 34px 0 0; } .weigh-top .controls input, .weigh-top .controls select { color: var(--ink); } .weigh-top .btn { background: var(--p-ink); color: var(--p-wall); }
+#w-stage { position: relative; min-height: 460px; } #w-stage::before { content: ''; position: absolute; inset: auto 0 0; height: 34%; background: var(--p-floor); transition: background .6s; } #w-stage canvas { cursor: grab; touch-action: pan-y; position: absolute; inset: 0; width: 100%; height: 100%; }
+#d-out { display: grid; gap: 26px; } .kv { display: flex; flex-wrap: wrap; gap: 24px 60px; } .kv span { display: block; font-weight: 550; } .kv strong { font: 800 clamp(26px, 3vw, 48px)/1.1 var(--display); letter-spacing: -.03em; }
+code { font-size: .92em; }
+@media (max-width: 860px) { .grid2, .weigh-top { grid-template-columns: minmax(0, 1fr); } .weigh-top > div:first-child { padding-bottom: 20px; } .chart { padding: 20px 16px 12px; } .chart text { font-size: 18px; } .chart .miss, .chart .reftxt { font-size: 16px; } .controls label, .controls input, .controls select, .controls .btn { width: 100%; } }

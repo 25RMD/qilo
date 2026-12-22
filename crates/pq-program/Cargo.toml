@@ -1,0 +1,25 @@
+[package]
+name = "pq-program"
+version = "0.1.0"
+license = "MIT"
+edition = "2021"
+description = "Benchmark verifier program: one build per scheme, selected by Cargo feature. No authority checks, measurement only."
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = []
+# Referenced by the entrypoint! macro; left off.
+custom-heap = []
+custom-panic = []
+falcon512 = ["pq-verify/falcon512"]
+mldsa44 = ["pq-verify/mldsa44"]
+wots16 = ["pq-verify/wots"]
+wots256 = ["pq-verify/wots"]
+xmss = ["pq-verify/xmss"]
+
+[dependencies]
+pq-verify = { path = "../pq-verify" }
+solana-program = "6.0.0"
