@@ -14,14 +14,14 @@
       <div><h2>The reading</h2><dl><div><dt>Bytes</dt><dd>The full serialized transaction: signatures, accounts, instruction data and compute settings.</dd></div><div><dt>Compute</dt><dd>The verify transaction minus a twin transaction whose program body is empty. What remains is the signature itself.</dd></div><div><dt>Fees</dt><dd>5,000 lamports per transaction signature, plus any priority fee on the compute limit.</dd></div><div><dt>Range</dt><dd>Cost follows the message, so ML-DSA, Winternitz and XMSS show the median and range over 13 messages. Falcon is read from one reference signature.</dd></div></dl></div>
       <div><h2>Where it runs</h2><dl><div><dt>Today</dt><dd>A local Solana 4.4.2 validator with every runtime feature switched on. Real programs, real transactions.</dd></div><div><dt>Next</dt><dd>Devnet, with a transaction link behind every reading.</dd></div><div><dt>Checks</dt><dd>Each of the five compute readings comes from a program that accepts a valid signature and turns away altered ones.</dd></div></dl></div>
       <div><h2>The verifiers</h2><dl><div><dt>Falcon-512</dt><dd>Pure Rust <code>fn-dsa-vrfy</code>, following the FN-DSA draft. Draft encodings evolve, and the bench will follow them.</dd></div><div><dt>ML-DSA-44</dt><dd>Written for this project from FIPS 204, to fit Solana's 4,096-byte stack frame and 1.4M compute limit. It agrees with RustCrypto <code>ml-dsa</code> on 300 independently made signatures and about 12,000 damaged copies.</dd></div><div><dt>Winternitz 16 and 256</dt><dd>Classic hash chains over SHA-256 with a 32-byte key. Each key signs once.</dd></div><div><dt>XMSS</dt><dd>Written for this project from RFC 8391 and checked against the authors' reference code: it accepts 1,023 reference signatures and turns away an altered copy of each. Each leaf signs once.</dd></div><div><dt>Purpose</dt><dd>These programs are built for measurement. For production, pair a scheme with an audited verifier and your own account permissions.</dd></div></dl></div>
-      <div><h2>Run it yourself</h2><p>The programs, the runner and this site are open source under the MIT licence: <a href="https://github.com/25RMD/qilo">github.com/25RMD/qilo</a>.</p><pre>git clone https://github.com/25RMD/qilo
+      <div><h2>Run it yourself</h2><div style="min-width:0"><p style="margin:0 0 24px">The programs, the runner and this site are open source under the MIT licence: <a href="https://github.com/25RMD/qilo">github.com/25RMD/qilo</a>.</p><pre>git clone https://github.com/25RMD/qilo
 cd qilo
 npm --prefix bench install
 npm --prefix bench run fixtures
 bash scripts/build-all.sh
 bash scripts/deploy-all.sh
 npm --prefix bench run bench
-npm --prefix bench run check</pre></div>
+npm --prefix bench run check</pre></div></div>
     </section>
   </main>
   <!--include:footer-->
